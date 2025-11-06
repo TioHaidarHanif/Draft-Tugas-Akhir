@@ -43,9 +43,23 @@
 
 #### Controllers Created
 - Created `AuthController` for user registration, login, and logout
+- Created `UserController` for comprehensive user management (Nov 6, 2025)
+  - Implemented CRUD operations for users
+  - Added role management functionality
+  - Added user statistics endpoint
+  - Protected all endpoints with admin role middleware
+  - Added validation for Telkom University email domains
+  - Added search and filtering capabilities
 
 #### Routes Created
 - Added authentication routes for register, login, logout
+- Added user management routes (Nov 6, 2025)
+  - GET /users - List all users with pagination and filtering
+  - GET /users/{id} - Get specific user details
+  - PATCH /users/{id} - Update user information
+  - PATCH /users/{id}/role - Update user role
+  - DELETE /users/{id} - Delete user
+  - GET /users/statistics - Get user statistics
 
 #### Middleware Created
 - Created `CheckRole` middleware for role-based authorization
@@ -56,6 +70,11 @@
 #### Tests Created
 - Created `AuthTest` to test authentication functionality
 - Created `RoleMiddlewareTest` to test role-based access control
+- Created `UserManagementTest` to test all user management features (Nov 6, 2025)
+  - Tested all CRUD operations
+  - Verified role-based access control
+  - Tested email domain validation
+  - Tested user statistics endpoint
 
 ### Design Decisions
 1. Used UUIDs for primary keys on key entities (tickets, notifications) for security and scalability
@@ -64,6 +83,7 @@
 4. Added comprehensive relationship definitions to all models for easy data access
 5. Set up appropriate foreign key constraints to maintain referential integrity
 6. Designed database schema to support both authenticated and anonymous ticket submissions
+7. Implemented strict email domain validation for Telkom University addresses
 
 ### Next Steps
 1. Create ticket management API endpoints
@@ -73,30 +93,18 @@
 
 ## Files Created/Modified
 
+### Controllers
+- `/app/Http/Controllers/Auth/AuthController.php`
+- `/app/Http/Controllers/UserController.php` (Nov 6, 2025)
+
+### Routes
+- `/routes/api.php` (Updated with user management routes)
+
+### Tests
+- `/tests/Feature/UserManagementTest.php` (Nov 6, 2025)
+
 ### Migrations
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000010_update_users_table_with_uuid_and_role.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000011_create_categories_table.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000012_create_sub_categories_table.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000013_create_tickets_table.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000014_create_ticket_attachments_table.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000015_create_ticket_histories_table.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000016_create_ticket_feedbacks_table.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/migrations/0001_01_01_000017_create_notifications_table.php`
-
-### Models
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/User.php` (modified)
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/Category.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/SubCategory.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/Ticket.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/TicketAttachment.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/TicketHistory.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/TicketFeedback.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Models/Notification.php`
-
-### Seeders
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/seeders/RoleSeeder.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/seeders/CategorySeeder.php`
-- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/database/seeders/DatabaseSeeder.php` (modified)
+[Previous migrations list...]
 
 ### Controllers
 - `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Http/Controllers/Auth/AuthController.php`
