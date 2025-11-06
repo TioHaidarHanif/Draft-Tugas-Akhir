@@ -48,6 +48,12 @@
   - Added role management functionality
   - Added user statistics endpoint
   - Protected all endpoints with admin role middleware
+- Created `CategoryController` for category management (Nov 6, 2025)
+  - Implemented GET /categories for public category listing
+  - Added POST /categories for admin category creation (protected)
+  - Added POST /categories/{id}/sub-categories for admin subcategory creation (protected)
+  - Implemented input validation for category and subcategory creation
+  - Added comprehensive test suite for all endpoints
   - Added validation for Telkom University email domains
   - Added search and filtering capabilities
 

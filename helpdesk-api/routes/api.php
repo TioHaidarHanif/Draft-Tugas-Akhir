@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,7 +28,10 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// Other Protected Routes (For Test)
+// Public Routes
+Route::get('/categories', [CategoryController::class, 'index']);
+
+// Other Protected Routes
 Route::middleware('auth:sanctum')->group(function () {
     // Routes accessible by all authenticated users
     Route::get('/dashboard', function() {
@@ -56,6 +60,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::patch('/{id}', [UserController::class, 'update']);
             Route::patch('/{id}/role', [UserController::class, 'updateRole']);
             Route::delete('/{id}', [UserController::class, 'destroy']);
+        });
+
+        // Category Management Routes
+        Route::prefix('categories')->group(function () {
+            Route::post('/', [CategoryController::class, 'store']);
+            Route::post('/{category_id}/sub-categories', [CategoryController::class, 'storeSubCategory']);
         });
     });
     
