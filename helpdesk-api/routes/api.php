@@ -47,6 +47,16 @@ Route::middleware('auth:sanctum')->group(function () {
                 'data' => ['user_role' => auth()->user()->role]
             ]);
         });
+
+        // User Management Routes
+        Route::prefix('users')->group(function () {
+            Route::get('/', [UserController::class, 'index']);
+            Route::get('/statistics', [UserController::class, 'statistics']);
+            Route::get('/{id}', [UserController::class, 'show']);
+            Route::patch('/{id}', [UserController::class, 'update']);
+            Route::patch('/{id}/role', [UserController::class, 'updateRole']);
+            Route::delete('/{id}', [UserController::class, 'destroy']);
+        });
     });
     
     // Routes accessible by admin or disposisi users

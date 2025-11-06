@@ -39,10 +39,17 @@
 - Created `TicketFeedbackTest` to test feedback functionality
 - Created `NotificationTest` to test notification functionality including UUIDs
 
-### Authentication & User Management (May 22, 2025)
+### Authentication & User Management (November 6, 2025)
 
-#### Controllers Created
+#### Controllers Created/Updated
 - Created `AuthController` for user registration, login, and logout
+- Created `UserController` with complete user management functionality:
+  - List all users (admin only)
+  - View user details (admin only)
+  - Update user information (admin only)
+  - Update user role (admin only)
+  - Delete users (admin only)
+  - View user statistics (admin only)
 
 #### Routes Created
 - Added authentication routes for register, login, logout
@@ -70,6 +77,29 @@
 2. Implement ticket feedback and history tracking
 3. Create notification system
 4. Set up authorization policies
+
+## Recent Updates (November 6, 2025)
+
+### User Management Feature Implementation
+
+1. Created comprehensive user management API with endpoints for:
+   - GET /users - List all users
+   - GET /users/{id} - View user details
+   - PATCH /users/{id} - Update user information
+   - PATCH /users/{id}/role - Update user role
+   - DELETE /users/{id} - Delete user
+   - GET /users/statistics - View user statistics
+
+2. Added role-based access control:
+   - All user management endpoints restricted to admin users only
+   - Implemented proper validation for email domains
+   - Added role validation for role updates
+
+3. Created comprehensive test suite:
+   - Feature tests for all user management endpoints
+   - Tests for role-based access control
+   - Email validation tests
+   - Statistics endpoint tests
 
 ## Files Created/Modified
 
@@ -100,6 +130,7 @@
 
 ### Controllers
 - `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Http/Controllers/Auth/AuthController.php`
+- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Http/Controllers/UserController.php` (new)
 
 ### Middleware
 - `/workspaces/Draft-Tugas-Akhir/helpdesk-api/app/Http/Middleware/CheckRole.php`
@@ -109,6 +140,7 @@
 
 ### Tests
 - `/workspaces/Draft-Tugas-Akhir/helpdesk-api/tests/Feature/Models/UserTest.php`
+- `/workspaces/Draft-Tugas-Akhir/helpdesk-api/tests/Feature/UserManagementTest.php` (new)
 - `/workspaces/Draft-Tugas-Akhir/helpdesk-api/tests/Feature/Models/CategoryTest.php`
 - `/workspaces/Draft-Tugas-Akhir/helpdesk-api/tests/Feature/Models/SubCategoryTest.php`
 - `/workspaces/Draft-Tugas-Akhir/helpdesk-api/tests/Feature/Models/TicketTest.php`
